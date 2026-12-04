@@ -13,7 +13,15 @@ NEW_IV=<new_init_vector_as_base64_encoded_string>
 ZEBEDEE_ROOT=<path_to_zebedee_root_dir>
 
 .PHONY: all
-all: build test audit lint rekey
+all: clean build test audit lint analyze-dependencies
+
+.PHONY: clean
+clean:
+	mvn clean
+
+.PHONY: analyze-dependencies
+analyze-dependencies:
+	mvn -Dossindex.skip=true -DfailOnWarning=true dependency:analyze
 
 .PHONY: test
 test:
